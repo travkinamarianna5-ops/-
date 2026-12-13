@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новогодняя Гача с Печеньями</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #3a1219 0%, #16070a 75%);
+      color: #fff6e5;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      background: rgba(34, 10, 15, 0.92);
+      border: 2px solid #d4af37;
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+    }
+    h1 {
+      font-size: 22px;
+      text-align: center;
+      color: #ffd966;
+      margin-bottom: 14px;
+      user-select: none;
+      cursor: pointer;
+    }
+    .hero-quote {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      color: #ffe599;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 17px;
+    }
+    .price-box {
+      background: linear-gradient(135deg, rgba(255, 217, 102, 0.18), rgba(212, 175, 55, 0.08));
+      border: 1.5px solid #ffd966;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+      font-size: 18px;
+    }
+    .nowrap { white-space: nowrap; }
+    .ps-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 4px solid #ffd966;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 12px 0 16px;
+      font-size: 17px;
+      color: #f3dfb6;
+    }
+    .question {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    button {
+      flex: 1;
+      padding: 14px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffe082, #d4af37);
+      color: #24090d;
+    }
+    button.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff6e5;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .roulette-box {
+      text-align: center;
+      padding: 18px 10px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 217, 102, 0.4);
+      margin: 14px 0;
+    }
+    .arrow { font-size: 26px; color: #ffd966; margin-bottom: 6px; }
+    .num-display {
+      font-size: 56px;
+      font-weight: 800;
+      color: #ffe599;
+      letter-spacing: 2px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .status-note {
+      font-size: 16px;
+      color: #e8cfa0;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .qr-card {
+      background: #ffffff;
+      color: #1a1a1a;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+    .qr-card img {
+      width: 100%;
+      max-width: 170px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+      border-radius: 8px;
+    }
+    .qr-caption {
+      font-size: 15px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 id="topTitle">Новогодняя Гача с Печеньями</h1>
+
+    <div id="screenStart">
+      <p class="hero-quote">
+        25 пакетов, 5 из них золотые, с каким вкусом печенье ты не узнаешь пока не откроешь пакет с номером!
+      </p>
+
+      <div class="card">
+        Свежее ароматное имбирное печенье ручной работы - теплый новогодний сюрприз, чтобы порадовать себя или подарить близким кусочек зимнего настроения. В каждом пакете - классическое имбирное печенье и имбирное печенье с начинкой (орехи, M&amp;M's, молочный или темный шоколад, микс).
+      </div>
+
+      <div class="price-box">
+        <div>Стоимость пакетика: <span class="nowrap">432 ₽</span></div>
+        <div style="font-size: 16px; margin-top: 6px; color: #f6e2b3;">
+          Может выпасть обычный пакет или один из 5 золотых пакетов с дополнительным небольшим подарочком внутри.
+        </div>
+      </div>
+
+      <div id="availCounter" class="status-note">Свободных пакетов: загрузка...</div>
+
+      <div class="question">Есть ли у вас аллергия на орехи?</div>
+      <div class="ps-box">
+        p.s - вам могут не попасться печенья с орехами, но лучше я перестрахуюсь!
+      </div>
+
+      <div class="btn-row">
+        <button id="btnAllergyYes" type="button">Да</button>
+        <button id="btnAllergyNo" type="button" class="secondary">Нет</button>
+      </div>
+    </div>
+
+    <div id="screenGacha" class="hidden">
+      <div id="modeInfo" class="status-note"></div>
+      <div class="roulette-box">
+        <div class="arrow">▼</div>
+        <div id="numDisplay" class="num-display">?</div>
+      </div>
+      <div class="status-note">
+        Результат фиксируется один раз - переиграть нельзя.
+      </div>
+      <button id="btnSpin" type="button" style="width: 100%;">Крутить стрелку</button>
+      <button id="btnBack" type="button" class="secondary" style="width: 100%; margin-top: 10px;">Назад к вопросу</button>
+    </div>
+
+    <div id="screenResult" class="hidden">
+      <div id="resultTitle" class="hero-quote"></div>
+      <div id="resultSub" class="status-note"></div>
+
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 19px; font-weight: 700; margin-bottom: 10px;">Для заказа пиши:</div>
+        <div class="qr-grid">
+          <div class="qr-card">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://t.me/L_B_AHO"
+              alt="QR-код Telegram @L_B_AHO"
+            />
+            <div class="qr-caption">@L_B_AHO</div>
+          </div>
+          <div class="qr-card">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://vk.ru/trav7kina7"
+              alt="QR-код ВКонтакте"
+            />
+          </div>
+        </div>
+      </div>
+
+      <button id="btnCopy" type="button" class="secondary" style="width: 100%;">Скопировать текст для заказа</button>
+    </div>
+
+    <div id="adminPanel" class="card hidden" style="margin-top: 16px;">
+      <div style="font-weight: 700; margin-bottom: 8px;">Панель управления</div>
+      <div id="takenList" style="font-size: 15px; margin-bottom: 10px;"></div>
+      <div class="btn-row">
+        <button id="btnResetLocal" type="button" class="secondary">Сбросить мой результат</button>
+        <button id="btnResetAll" type="button">Очистить базу</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "ВСТАВЬ_API_KEY",
+      authDomain: "ВСТАВЬ_AUTH_DOMAIN",
+      projectId: "ВСТАВЬ_PROJECT_ID",
+      storageBucket: "ВСТАВЬ_STORAGE_BUCKET",
+      messagingSenderId: "ВСТАВЬ_SENDER_ID",
+      appId: "ВСТАВЬ_APP_ID"
+    };
+
+    const ALL_PACKETS = Array.from({ length: 25 }, (_, i) => 25 + i);
+    const NUT_NUMBERS = [];
+    const GOLDEN_NUMBERS = [25, 30, 35, 40, 45];
+
+    const LOCAL_KEY = "ny_gacha_cookie_result_v1";
+    let db = null;
+    let firebaseReady = false;
+    let takenPackets = new Set();
+    let excludeNuts = false;
+    let spinning = false;
+
+    function initFirebase() {
+      try {
+        if (!FIREBASE_CONFIG.projectId || FIREBASE_CONFIG.projectId.startsWith("ВСТАВЬ_")) {
+          updateAvailabilityUI();
+          return;
+        }
+        firebase.initializeApp(FIREBASE_CONFIG);
+        db = firebase.firestore();
+        firebaseReady = true;
+
+        db.collection("gacha_packets").doc("state").onSnapshot((doc) => {
+          const arr = (doc.exists && Array.isArray(doc.data().taken)) ? doc.data().taken : [];
+          takenPackets = new Set(arr);
+          updateAvailabilityUI();
+          renderAdmin();
+        }, () => {
+          updateAvailabilityUI();
+        });
+      } catch (e) {
+        updateAvailabilityUI();
+      }
+    }
+
+    function getPool() {
+      return ALL_PACKETS.filter((num) => {
+        if (takenPackets.has(num)) return false;
+        if (excludeNuts && NUT_NUMBERS.includes(num)) return false;
+        return true;
+      });
+    }
+
+    function updateAvailabilityUI() {
+      const el = document.getElementById("availCounter");
+      if (!el) return;
+      if (!firebaseReady) {
+        el.textContent = "Свободных пакетов: 25 из 25";
+        return;
+      }
+      const left = ALL_PACKETS.filter((n) => !takenPackets.has(n)).length;
+      el.textContent = "Осталось в наличии: " + left + " из " + ALL_PACKETS.length + " пакетов";
+    }
+
+    function showScreen(id) {
+      ["screenStart", "screenGacha", "screenResult"].forEach((s) => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+    }
+
+    function showResult(num) {
+      showScreen("screenResult");
+      document.getElementById("resultTitle").textContent = "Вам выпал номер: " + num;
+      document.getElementById("resultSub").textContent =
+        "Стоимость пакетика: 432 ₽. Узнаешь обычный он или золотой, когда откроешь пакет.";
+    }
+
+    async function claimPacketNumber(pool) {
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+      if (!firebaseReady || !db) {
+        takenPackets.add(chosen);
+        return chosen;
+      }
+
+      const ref = db.collection("gacha_packets").doc("state");
+      const finalNum = await db.runTransaction(async (tx) => {
+        const snap = await tx.get(ref);
+        const currentTaken = new Set(
+          (snap.exists && Array.isArray(snap.data().taken)) ? snap.data().taken : []
+        );
+        const availableNow = ALL_PACKETS.filter((n) => {
+          if (currentTaken.has(n)) return false;
+          if (excludeNuts && NUT_NUMBERS.includes(n)) return false;
+          return true;
+        });
+        if (!availableNow.length) return null;
+        const pick = availableNow[Math.floor(Math.random() * availableNow.length)];
+        currentTaken.add(pick);
+        tx.set(ref, { taken: Array.from(currentTaken) }, { merge: true });
+        return pick;
+      });
+
+      return finalNum;
+    }
+
+    function startGacha(hasAllergy) {
+      excludeNuts = hasAllergy;
+      const saved = localStorage.getItem(LOCAL_KEY);
+      if (saved) {
+        showResult(Number(saved));
+        return;
+      }
+      document.getElementById("modeInfo").textContent = hasAllergy
+        ? "Режим без номеров с орехами включен"
+        : "Доступны все свободные номера";
+      showScreen("screenGacha");
+    }
+
+    document.getElementById("btnAllergyYes").addEventListener("click", () => startGacha(true));
+    document.getElementById("btnAllergyNo").addEventListener("click", () => startGacha(false));
+    document.getElementById("btnBack").addEventListener("click", () => {
+      if (!spinning) showScreen("screenStart");
+    });
+
+    document.getElementById("btnSpin").addEventListener("click", async () => {
+      if (spinning) return;
+      const pool = getPool();
+      if (!pool.length) {
+        document.getElementById("numDisplay").textContent = "-";
+        document.getElementById("modeInfo").textContent = "Свободные номера закончились";
+        return;
+      }
+
+      spinning = true;
+      document.getElementById("btnSpin").disabled = true;
+      document.getElementById("btnBack").disabled = true;
+
+      const display = document.getElementById("numDisplay");
+      const interval = setInterval(() => {
+        const randShow = 25 + Math.floor(Math.random() * 26);
+        display.textContent = randShow;
+      }, 65);
+
+      const finalNum = await claimPacketNumber(pool);
+
+      setTimeout(() => {
+        clearInterval(interval);
+        spinning = false;
+        if (finalNum === null) {
+          display.textContent = "-";
+          document.getElementById("modeInfo").textContent = "Номер только что заняли, попробуйте снова";
+          document.getElementById("btnSpin").disabled = false;
+          document.getElementById("btnBack").disabled = false;
+          return;
+        }
+        display.textContent = finalNum;
+        localStorage.setItem(LOCAL_KEY, String(finalNum));
+        setTimeout(() => showResult(finalNum), 650);
+      }, 1500);
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const num = localStorage.getItem(LOCAL_KEY) || "";
+      const text = "Привет! Мне выпал номер " + num + " в новогодней гаче с печеньем (432 ₽)";
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("btnCopy").textContent = "Скопировано!";
+      } catch (e) {
+        prompt("Скопируй текст вручную:", text);
+      }
+    });
+
+    let titleClicks = 0;
+    document.getElementById("topTitle").addEventListener("click", () => {
+      titleClicks++;
+      if (titleClicks >= 5) {
+        titleClicks = 0;
+        document.getElementById("adminPanel").classList.toggle("hidden");
+        renderAdmin();
+      }
+    });
+
+    function renderAdmin() {
+      const list = Array.from(takenPackets).sort((a, b) => a - b);
+      document.getElementById("takenList").textContent =
+        "Занятые номера: " + (list.length ? list.join(", ") : "пока нет");
+    }
+
+    document.getElementById("btnResetLocal").addEventListener("click", () => {
+      localStorage.removeItem(LOCAL_KEY);
+      document.getElementById("btnSpin").disabled = false;
+      document.getElementById("btnBack").disabled = false;
+      showScreen("screenStart");
+    });
+
+    document.getElementById("btnResetAll").addEventListener("click", async () => {
+      if (firebaseReady && db) {
+        await db.collection("gacha_packets").doc("state").set({ taken: [] });
+      }
+      takenPackets.clear();
+      updateAvailabilityUI();
+      renderAdmin();
+    });
+
+    initFirebase();
+  </script>
+</body>
+</html>
